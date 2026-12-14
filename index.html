@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5" />
+<meta name="theme-color" content="#059669" />
+<meta name="description" content="বাংলাদেশের ব্যবসায়ীদের জন্য সম্পূর্ণ হিসাব ও স্টক ম্যানেজমেন্ট সলিউশন" />
+<title>হিসাবখাতা প্রো — স্মার্ট ব্যবসা ম্যানেজমেন্ট</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+<link rel="apple-touch-icon" href="icons/icon.svg" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="হিসাবখাতা" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+<div id="splash" class="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">হি</div>
+    <div class="splash-title">হিসাবখাতা প্রো</div>
+    <div class="splash-sub">স্মার্ট ব্যবসা ম্যানেজমেন্ট</div>
+    <div class="splash-spinner"></div>
+  </div>
+</div>
+
+<div id="auth-screen" style="display:none"></div>
+
+<div id="app" style="display:none">
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">হি</div>
+      <div>
+        <div class="brand-title">হিসাবখাতা প্রো</div>
+        <div class="brand-sub">স্মার্ট ব্যবসা সলিউশন</div>
+      </div>
+    </div>
+    <nav id="sidebar-nav" class="sidebar-nav"></nav>
+    <div class="sidebar-footer" id="sidebar-footer"></div>
+  </aside>
+  <div class="main-area">
+    <header id="top-header" class="top-header"></header>
+    <main id="main-content" class="main-content"></main>
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav"></nav>
+    <button class="fab" id="fab-install" style="display:none" title="অ্যাপ ইনস্টল করুন">📲</button>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root"></div>
+<div id="search-root"></div>
+<div id="print-root"></div>
+
+<div id="update-banner" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 20px;box-shadow:var(--shadow-xl);z-index:99998;display:none;align-items:center;gap:12px">
+  <span class="fs-12 fw-700">নতুন আপডেট পাওয়া গেছে!</span>
+  <button class="btn btn-primary btn-sm" id="update-btn">আপডেট করুন</button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
