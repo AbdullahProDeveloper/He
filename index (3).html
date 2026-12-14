@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>হিসাবখাতা প্রো — ব্যবসার সম্পূর্ণ হিসাব ও স্টক ম্যানেজমেন্ট</title>
+    <meta
+      name="description"
+      content="দোকানের আয়-ব্যয়, ক্যাশ ও বাকি বিক্রি, স্টক, কাস্টমার-সাপ্লায়ার লেজার, পিডিএফ রিপোর্ট, অফলাইন মোড এবং গুগল শিট সিঙ্কসহ সম্পূর্ণ ব্যবসা পরিচালনা সফটওয়্যার।"
+    />
+    <meta property="og:title" content="হিসাবখাতা প্রো — ব্যবসার সম্পূর্ণ হিসাব ও স্টক ম্যানেজমেন্ট" />
+    <meta
+      property="og:description"
+      content="দোকানের আয়-ব্যয়, ক্যাশ ও বাকি বিক্রি, স্টক, কাস্টমার-সাপ্লায়ার লেজার, পিডিএফ রিপোর্ট, অফলাইন মোড এবং গুগল শিট সিঙ্কসহ সম্পূর্ণ ব্যবসা পরিচালনা সফটওয়্যার।"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-root" id="app-root">
+      <!-- Printable Receipt Container (visible only during print) -->
+      <div id="print-receipt-root" class="print-only"></div>
+
+      <!-- Executive Top Header Bar -->
+      <header class="top-header no-print" id="top-header"></header>
+
+      <!-- Main Workspace Shell (Sidebar + Main View) -->
+      <div class="workspace-shell no-print">
+        <aside class="desktop-sidebar" id="desktop-sidebar" aria-label="মূল মেনু"></aside>
+        <main class="main-content" id="main-content"></main>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-drawer-root" class="no-print"></div>
+
+      <!-- Mobile Compact Bottom Quick Bar -->
+      <nav class="mobile-bottom-nav no-print" id="mobile-bottom-nav" aria-label="দ্রুত নেভিগেশন"></nav>
+
+      <!-- Universal Spotlight Search, Modals & Confirm Dialogs -->
+      <div id="spotlight-root" class="no-print"></div>
+      <div id="modal-root" class="no-print"></div>
+      <div id="confirm-root" class="no-print"></div>
+
+      <!-- Toast Notifications -->
+      <div id="toast-root" class="toast-stack no-print" aria-live="polite"></div>
+
+      <!-- Hidden File Input for JSON Backup Restore -->
+      <input
+        type="file"
+        id="backup-file-input"
+        accept="application/json,.json"
+        class="sr-only"
+      />
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
