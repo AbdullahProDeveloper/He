@@ -1,7 +1,7 @@
 {
   "name": "হিসাবখাতা প্রো — স্মার্ট ব্যবসা ম্যানেজমেন্ট",
   "short_name": "হিসাবখাতা",
-  "description": "বাংলাদেশের ব্যবসায়ীদের জন্য সম্পূর্ণ হিসাব ও স্টক ম্যানেজমেন্ট সলিউশন",
+  "description": "বাংলাদেশের ব্যবসায়ীদের জন্য সম্পূর্ণ হিসাব, স্টক ও বিক্রি ম্যানেজমেন্ট",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -13,25 +13,30 @@
   "categories": ["business", "finance", "productivity"],
   "icons": [
     {
-      "src": "icons/icon.svg",
+      "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
     {
       "name": "নতুন বিক্রি",
       "short_name": "বিক্রি",
-      "description": "দ্রুত বিক্রি করুন",
       "url": "./index.html?tab=pos",
-      "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
     },
     {
       "name": "পণ্য ও স্টক",
       "short_name": "স্টক",
       "url": "./index.html?tab=products",
-      "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
     }
   ]
 }
