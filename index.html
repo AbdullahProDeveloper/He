@@ -19,7 +19,7 @@
   --shadow-sm:0 1px 2px rgba(15,23,42,.04);--shadow-md:0 4px 14px rgba(15,23,42,.07);
   --shadow-lg:0 14px 40px rgba(15,23,42,.12);--shadow-xl:0 24px 60px rgba(15,23,42,.18);
   --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:22px;
-  --sidebar-w:268px;--header-h:66px;
+  --sidebar-w:272px;--header-h:66px;
   --font:'Hind Siliguri',system-ui,sans-serif;--mono:'Plus Jakarta Sans',monospace;
   --grad:linear-gradient(135deg,#059669,#10b981 60%,#34d399);
   --grad-sky:linear-gradient(135deg,#0ea5e9,#38bdf8);
@@ -32,16 +32,26 @@ html.dark{--bg:#0a0f1d;--surface:#111827;--surface-muted:#1a2332;--surface-eleva
 html,body{height:100%;overflow:hidden}
 body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;transition:all .2s}
+button:disabled{cursor:not-allowed}
 input,select,textarea{font-family:inherit;font-size:14px;color:var(--text);background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:11px 14px;width:100%;transition:border-color .2s,box-shadow .2s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 3px var(--emerald-soft)}
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px}
 ::-webkit-scrollbar-track{background:transparent}
 
+/* SKELETON */
+@keyframes shimmer{0%{background-position:-468px 0}100%{background-position:468px 0}}
+.skeleton{background:linear-gradient(90deg,var(--surface-muted) 25%,var(--border) 50%,var(--surface-muted) 75%);background-size:468px 100%;animation:shimmer 1.4s infinite linear;border-radius:6px}
+.skeleton-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px}
+.skeleton-line{height:14px;margin-bottom:10px}
+.skeleton-title{height:20px;width:60%;margin-bottom:16px}
+.skeleton-value{height:28px;width:40%}
+
 /* SPLASH */
-.splash{position:fixed;inset:0;background:linear-gradient(135deg,#059669,#0d9488 50%,#0ea5e9);display:grid;place-items:center;z-index:999999;transition:opacity .5s,visibility .5s}
+.splash{position:fixed;inset:0;background:linear-gradient(135deg,#059669,#0d9488 50%,#0ea5e9);display:grid;place-items:center;z-index:999999;transition:opacity .4s,visibility .4s}
 .splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.splash-inner{text-align:center;color:#fff}
+.splash-inner{text-align:center;color:#fff;animation:splashIn .5s}
+@keyframes splashIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 .splash-logo{width:92px;height:92px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.3);color:#fff;border-radius:26px;display:grid;place-items:center;font-size:44px;font-weight:700;margin:0 auto 20px;animation:pulse 1.6s infinite;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .splash-title{font-size:26px;font-weight:800;letter-spacing:-.5px}
@@ -72,14 +82,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--emerald)
 .auth-success{background:var(--emerald-soft);color:var(--emerald);border-radius:10px;padding:12px 16px;font-size:13px;margin-bottom:16px;display:none;font-weight:500}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .auth-btn{width:100%;padding:14px;border-radius:12px;background:var(--grad);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 22px rgba(5,150,105,.4);transition:transform .15s,box-shadow .2s;display:flex;align-items:center;justify-content:center;gap:8px}
-.auth-btn:hover{box-shadow:0 10px 28px rgba(5,150,105,.55);transform:translateY(-2px)}
+.auth-btn:hover:not(:disabled){box-shadow:0 10px 28px rgba(5,150,105,.55);transform:translateY(-2px)}
 .auth-btn:active{transform:scale(.98)}
-.auth-btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
+.auth-btn:disabled{opacity:.7}
 .auth-link{text-align:center;font-size:13px;color:var(--text-muted);margin-top:18px}
 .auth-link a{color:var(--emerald);font-weight:600;cursor:pointer;text-decoration:none}
 .auth-link a:hover{text-decoration:underline}
-.auth-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text-subtle);font-size:12px}
-.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
 .pass-strength{margin-top:8px;display:flex;gap:4px}
 .pass-strength span{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background .3s}
 .pass-strength.weak span:nth-child(1){background:var(--rose)}
@@ -106,22 +114,36 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--emerald)
 .main-content{flex:1;overflow-y:auto;padding:22px}
 .mobile-bottom-nav{display:none}
 
+/* SEARCH OVERLAY */
+.search-overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(8px);z-index:9500;display:grid;place-items:start center;padding:80px 20px 20px;animation:fadeIn .2s}
+.search-panel{background:var(--surface);border-radius:16px;width:100%;max-width:600px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden;animation:searchIn .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes searchIn{from{transform:translateY(-20px) scale(.95);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.search-input-wrap{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.search-input-wrap input{border:none;padding:8px 0;font-size:16px;background:transparent}
+.search-input-wrap input:focus{box-shadow:none}
+.search-results{max-height:400px;overflow-y:auto;padding:8px}
+.search-result{padding:12px 14px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .15s}
+.search-result:hover,.search-result.active{background:var(--emerald-soft);color:var(--emerald)}
+.search-result .sr-icon{width:36px;height:36px;border-radius:9px;background:var(--surface-muted);display:grid;place-items:center;flex-shrink:0}
+.search-empty{padding:32px;text-align:center;color:var(--text-subtle);font-size:13px}
+
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:var(--r-sm);font-weight:600;font-size:13px;transition:all .15s;white-space:nowrap;user-select:none}
-.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.5}
 .btn-primary{background:var(--grad);color:#fff;box-shadow:0 2px 10px rgba(5,150,105,.3)}
-.btn-primary:hover{box-shadow:0 4px 16px rgba(5,150,105,.45);transform:translateY(-1px)}
+.btn-primary:hover:not(:disabled){box-shadow:0 4px 16px rgba(5,150,105,.45);transform:translateY(-1px)}
 .btn-secondary{background:var(--surface-muted);color:var(--text);border:1px solid var(--border)}
-.btn-secondary:hover{background:var(--border)}
+.btn-secondary:hover:not(:disabled){background:var(--border)}
 .btn-danger{background:var(--rose);color:#fff}
-.btn-danger:hover{background:#b91c1c}
+.btn-danger:hover:not(:disabled){background:#b91c1c}
 .btn-ghost{background:transparent;color:var(--text-muted)}
-.btn-ghost:hover{background:var(--surface-muted);color:var(--text)}
+.btn-ghost:hover:not(:disabled){background:var(--surface-muted);color:var(--text)}
 .btn-block{width:100%}
 .btn-icon{width:38px;height:38px;padding:0}
 .btn-sm{padding:6px 10px;font-size:12px}
 .btn-icon.btn-sm{width:30px;height:30px}
-.btn-group{display:flex;gap:6px;flex-wrap:wrap}
+.btn-loading{position:relative;color:transparent!important;pointer-events:none}
+.btn-loading::after{content:'';position:absolute;width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;color:#fff}
 
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);transition:box-shadow .2s}
 .card:hover{box-shadow:var(--shadow-md)}
@@ -141,7 +163,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--emerald)
 .stat-card.violet .stat-icon{background:var(--violet-soft);color:var(--violet)}
 .stat-label{font-size:12px;color:var(--text-subtle);font-weight:500;margin-bottom:8px;position:relative;z-index:1}
 .stat-value{font-size:22px;font-weight:800;font-family:var(--mono);letter-spacing:-.5px;position:relative;z-index:1}
-.stat-trend{font-size:11px;margin-top:6px;position:relative;z-index:1;font-weight:600}
+.stat-trend{font-size:11px;margin-top:6px;position:relative;z-index:1;font-weight:600;display:inline-flex;align-items:center;gap:3px}
 
 .table-wrap{overflow-x:auto;border-radius:var(--r-md);border:1px solid var(--border)}
 table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
@@ -277,6 +299,12 @@ table.data tbody tr:hover{background:var(--surface-muted)}
 .flex-between{display:flex;justify-content:space-between;align-items:center}
 .mb-16{margin-bottom:16px}.mt-16{margin-top:16px}.w-full{width:100%}
 .spinner-sm{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+.spinner-dark{width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--emerald);border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+
+/* ERROR BOUNDARY */
+.error-boundary{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:99999;padding:20px}
+.error-card{background:var(--surface);border-radius:20px;padding:40px 32px;max-width:480px;text-align:center;box-shadow:var(--shadow-xl);border:1px solid var(--border)}
+.error-icon{width:72px;height:72px;border-radius:50%;background:var(--rose-soft);color:var(--rose);display:grid;place-items:center;margin:0 auto 20px}
 </style>
 </head>
 <body>
@@ -317,15 +345,16 @@ table.data tbody tr:hover{background:var(--surface-muted)}
 
 <div id="modal-root"></div>
 <div id="toast-root" class="toast-root"></div>
+<div id="search-root"></div>
 
 <script type="module">
 /* ============================================================================
-   হিসাবখাতা প্রো v4 — Firebase Realtime DB + Auth + Admin Panel
-   সব কিছু রিয়েল-টাইম, গুগল শিট সম্পূর্ণ বাদ
+   হিসাবখাতা প্রো v5 — Ultra Professional Edition
+   Instant Boot + Offline-First + Error Boundary + Optimistic UI
    ============================================================================ */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getDatabase, ref, set, get, onValue, update, remove, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBiBGWukd3PNjxK6-gv_4qiCHmwAfO3GzQ",
@@ -336,9 +365,16 @@ const firebaseConfig = {
   messagingSenderId: "138943764760",
   appId: "1:138943764760:web:908c5abacc6122a55d266d"
 };
-const firebaseApp = initializeApp(firebaseConfig);
-const auth = getAuth(firebaseApp);
-const rtdb = getDatabase(firebaseApp);
+
+let firebaseApp, auth, rtdb, firebaseReady=false;
+try {
+  firebaseApp = initializeApp(firebaseConfig);
+  auth = getAuth(firebaseApp);
+  rtdb = getDatabase(firebaseApp);
+  firebaseReady = true;
+} catch(e) {
+  console.error('Firebase init failed', e);
+}
 
 /* ==================== ICONS ==================== */
 const P={
@@ -400,6 +436,8 @@ const P={
   arrowDown:'<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>',
   filter:'<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
   sort:'<line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>',
+  zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
 };
 
 function ico(n,s=16,c=''){const p=P[n]||'';return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${c}">${p}</svg>`}
@@ -418,6 +456,7 @@ function fmtDT(iso){try{return new Intl.DateTimeFormat('bn-BD',{day:'2-digit',mo
 function fmtDate(d){try{const dt=String(d).length===10?new Date(`${d}T00:00:00`):new Date(d);return new Intl.DateTimeFormat('bn-BD',{day:'2-digit',month:'short',year:'numeric'}).format(dt)}catch{return String(d||'')}}
 function matchQ(q,fs){const c=String(q||'').trim().toLowerCase();if(!c)return true;return fs.some(f=>String(f??'').toLowerCase().includes(c))}
 function matchP(dk,p,from='',to=''){if(from&&dk<from)return false;if(to&&dk>to)return false;if(p==='all')return true;if(p==='today')return dk===dateKey();if(p==='yesterday')return dk===yesterday();if(p==='week')return isWeek(dk);if(p==='month')return isMonth(dk);return true}
+function debounce(fn,wait=300){let t;return(...args)=>{clearTimeout(t);t=setTimeout(()=>fn(...args),wait)}}
 
 const PAY={cash:'নগদ ক্যাশ',due:'সম্পূর্ণ বাকি',partial:'আংশিক',bkash:'বিকাশ',nagad:'নগদ MFS',bank:'ব্যাংক/কার্ড'};
 const UNITS=['পিস','কেজি','লিটার','প্যাকেট','বক্স','ডজন','বস্তা','মিটার','বোতল'];
@@ -461,11 +500,15 @@ const NAV_ADMIN=[
 function navGroups(isAdmin){return isAdmin?[...NAV_USER,...NAV_ADMIN]:NAV_USER}
 
 /* ==================== STATE ==================== */
+const LS_DATA='hk_db_v5';
+const LS_USER='hk_user_v5';
+const LS_CALC='hk_calc_v5';
+
 const state={
   user:null,isAdmin:false,userProfile:null,authLoading:true,
   db:emptyDB(),
   activeTab:'dashboard',isOnline:navigator.onLine,isSyncing:false,
-  toasts:[],modal:null,
+  toasts:[],modal:null,searchOpen:false,searchQuery:'',
   salesSearch:'',salesPeriod:'all',salesPayFilter:'all',
   purchaseSearch:'',purchasePeriod:'all',
   productSearch:'',productCategoryFilter:'all',productStockFilter:'all',
@@ -479,170 +522,86 @@ const state={
   adminUsers:[],adminSelectedUser:null,adminUserData:null,adminSearch:'',
   chartDays:7,
   authMode:'login',
-  calcExpr:'',calcResult:'0',calcHistory:[],calcTab:'basic',calcPctA:'',calcPctB:'',calcCost:'',calcSell:'',calcQty:'',calcLoanP:'',calcLoanR:'',calcLoanY:'',calcDiscPct:'',calcDiscAmt:'',
-  reportPeriod:'month',reportType:'profit',
+  calcExpr:'',calcResult:'0',calcHistory:loadCalcHistory(),calcTab:'basic',calcPctA:'',calcPctB:'',calcCost:'',calcSell:'',calcQty:'',calcLoanP:'',calcLoanR:'',calcLoanY:'',calcDiscPct:'',calcDiscAmt:'',
+  reportPeriod:'month',
+  bootDone:false,
 };
 
 function emptyDB(dark=false){
-  return{version:4,settings:{shopName:'আমার দোকান',shopSubtitle:'ব্যবসা',phone:'',address:'',currencySymbol:'৳',lowStockDefault:5,darkMode:dark},products:[],parties:[],sales:[],purchases:[],expenses:[],settlements:[],activityLog:[],trash:[]};
+  return{version:5,settings:{shopName:'আমার দোকান',shopSubtitle:'ব্যবসা',phone:'',address:'',currencySymbol:'৳',lowStockDefault:5,darkMode:dark},products:[],parties:[],sales:[],purchases:[],expenses:[],settlements:[],activityLog:[],trash:[]};
+}
+function loadCalcHistory(){try{return JSON.parse(localStorage.getItem(LS_CALC)||'[]')}catch{return[]}}
+function saveCalcHistory(){try{localStorage.setItem(LS_CALC,JSON.stringify(state.calcHistory.slice(0,50)))}catch{}}
+
+/* ==================== LOCAL CACHE ==================== */
+function loadCachedDB(uid){
+  try{
+    const raw=localStorage.getItem(`${LS_DATA}_${uid}`);
+    if(raw){
+      const d=JSON.parse(raw);
+      const base=emptyDB();
+      return{...base,...d,settings:{...base.settings,...(d.settings||{})}};
+    }
+  }catch{}
+  return null;
+}
+function saveCachedDB(uid,db){
+  try{localStorage.setItem(`${LS_DATA}_${uid}`,JSON.stringify(db))}catch{}
 }
 
 let dbListener=null;
+let bootTimer=null;
 
-/* ==================== FIREBASE DB ==================== */
+/* ==================== FIREBASE ==================== */
 async function initFirebaseUser(uid){
-  const userRef=ref(rtdb,`users/${uid}`);
-  const snap=await get(userRef);
-  if(!snap.exists()){
-    await set(userRef,{profile:{email:state.user.email||'',name:state.user.displayName||state.user.email?.split('@')[0]||'ব্যবসায়ী',createdAt:new Date().toISOString(),role:'user'},data:emptyDB()});
-  }
-  const profileSnap=await get(ref(rtdb,`users/${uid}/profile`));
-  state.userProfile=profileSnap.val()||{};
-  const adminSnap=await get(ref(rtdb,`admins/${uid}`));
-  state.isAdmin=(adminSnap.exists()&&adminSnap.val()===true)||state.userProfile.role==='admin';
-  if(dbListener){dbListener()}
-  dbListener=onValue(ref(rtdb,`users/${uid}/data`),(s)=>{
-    if(s.exists()){
-      const d=s.val();
-      const base=emptyDB(state.db.settings.darkMode);
-      state.db={...base,...d,settings:{...base.settings,...(d.settings||{})},products:Array.isArray(d.products)?d.products:[],parties:Array.isArray(d.parties)?d.parties:[],sales:Array.isArray(d.sales)?d.sales:[],purchases:Array.isArray(d.purchases)?d.purchases:[],expenses:Array.isArray(d.expenses)?d.expenses:[],settlements:Array.isArray(d.settlements)?d.settlements:[],activityLog:Array.isArray(d.activityLog)?d.activityLog:[],trash:Array.isArray(d.trash)?d.trash:[]};
-      applyTheme();renderAll();
-    }else{
-      set(ref(rtdb,`users/${uid}/data`),emptyDB());
+  if(!firebaseReady)return;
+  try{
+    const userRef=ref(rtdb,`users/${uid}`);
+    const snap=await Promise.race([
+      get(userRef),
+      new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),8000))
+    ]);
+    if(!snap.exists()){
+      await set(userRef,{profile:{email:state.user.email||'',name:state.user.displayName||state.user.email?.split('@')[0]||'ব্যবসায়ী',createdAt:new Date().toISOString(),role:'user'},data:emptyDB()});
     }
-  });
+    const profileSnap=await get(ref(rtdb,`users/${uid}/profile`));
+    state.userProfile=profileSnap.val()||{};
+    const adminSnap=await get(ref(rtdb,`admins/${uid}`));
+    state.isAdmin=(adminSnap.exists()&&adminSnap.val()===true)||state.userProfile.role==='admin';
+    if(dbListener){try{dbListener()}catch{}}
+    dbListener=onValue(ref(rtdb,`users/${uid}/data`),(s)=>{
+      try{
+        if(s.exists()){
+          const d=s.val();
+          const base=emptyDB(state.db.settings.darkMode);
+          state.db={...base,...d,settings:{...base.settings,...(d.settings||{})},products:Array.isArray(d.products)?d.products:[],parties:Array.isArray(d.parties)?d.parties:[],sales:Array.isArray(d.sales)?d.sales:[],purchases:Array.isArray(d.purchases)?d.purchases:[],expenses:Array.isArray(d.expenses)?d.expenses:[],settlements:Array.isArray(d.settlements)?d.settlements:[],activityLog:Array.isArray(d.activityLog)?d.activityLog:[],trash:Array.isArray(d.trash)?d.trash:[]};
+          saveCachedDB(uid,state.db);
+          applyTheme();renderAll();
+        }
+      }catch(e){console.error('DB listener error',e)}
+    },(err)=>{console.error('DB listen error',err)});
+  }catch(e){
+    console.error('initFirebaseUser error',e);
+    notify('warning','Sync সমস্যা','লোকাল ডেটা ব্যবহার হচ্ছে');
+  }
 }
 
 async function saveToFirebase(db){
-  if(!state.user)return;
+  if(!state.user||!firebaseReady)return;
   try{
     await set(ref(rtdb,`users/${state.user.uid}/data`),db);
-  }catch(e){console.error('Firebase save fail',e);notify('error','সেভ ব্যর্থ',e.message)}
+    saveCachedDB(state.user.uid,db);
+  }catch(e){console.error('Firebase save fail',e)}
 }
 
-async function updateDB(updater,reason=''){
-  const next=updater(state.db);
-  state.db=next;
-  renderAll();
-  await saveToFirebase(next);
-}
-
-/* ==================== AUTH UI ==================== */
-function renderAuth(){
-  const s=document.getElementById('auth-screen');
-  s.style.display='grid';
-  document.getElementById('app').style.display='none';
-  const isLogin=state.authMode==='login';
-  const isReset=state.authMode==='reset';
-
-  s.innerHTML=`
-    <div class="auth-card">
-      <div class="auth-logo">হি</div>
-      <div class="auth-title">হিসাবখাতা প্রো</div>
-      <div class="auth-sub">${isReset?'পাসওয়ার্ড রিসেট করুন':isLogin?'আপনার ব্যবসার ডিজিটাল হিসাব':'নতুন অ্যাকাউন্ট খুলুন'}</div>
-      ${!isReset?`
-        <div class="auth-tabs">
-          <button class="auth-tab ${isLogin?'active':''}" data-mode="login">লগইন</button>
-          <button class="auth-tab ${!isLogin?'active':''}" data-mode="register">রেজিস্ট্রেশন</button>
-        </div>
-      `:''}
-      <div id="auth-error" class="auth-error"></div>
-      <div id="auth-success" class="auth-success"></div>
-      <div id="auth-form">${authFormHtml(isLogin,isReset)}</div>
-      <div class="auth-link">
-        ${isReset?`<a data-mode="login">লগইনে ফিরে যান</a>`:
-          `<a data-mode="reset">পাসওয়ার্ড ভুলে গেছেন?</a>`}
-      </div>
-    </div>
-  `;
-  s.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>{state.authMode=b.dataset.mode;renderAuth()}});
-  document.getElementById('auth-submit').onclick=handleAuthSubmit;
-  document.getElementById('auth-form').addEventListener('keydown',(e)=>{if(e.key==='Enter')handleAuthSubmit()});
-  const passInput=document.getElementById('a-pass');
-  if(passInput){
-    passInput.addEventListener('input',()=>{
-      const v=passInput.value;
-      let score=0;
-      if(v.length>=6)score++;
-      if(v.length>=10)score++;
-      if(/[A-Z]/.test(v)&&/[0-9]/.test(v))score++;
-      if(/[^A-Za-z0-9]/.test(v))score++;
-      const el=document.getElementById('pass-strength');
-      if(el){
-        el.className='pass-strength '+(score<=1?'weak':score<=2?'medium':'strong');
-      }
-    });
-  }
-}
-
-function authFormHtml(isLogin,isReset){
-  if(isReset)return `
-    <div class="auth-field"><label>ইমেইল</label><div class="input-icon">${ico('mail',18)}</div><input id="a-email" type="email" placeholder="you@example.com" /></div>
-    <button class="auth-btn" id="auth-submit">${ico('key',16)} রিসেট লিংক পাঠান</button>
-  `;
-  return `
-    ${!isLogin?`<div class="auth-field"><label>নাম</label><div class="input-icon">${ico('user',18)}</div><input id="a-name" placeholder="আপনার নাম" /></div>`:''}
-    <div class="auth-field"><label>ইমেইল</label><div class="input-icon">${ico('mail',18)}</div><input id="a-email" type="email" placeholder="you@example.com" /></div>
-    <div class="auth-field"><label>পাসওয়ার্ড</label><div class="input-icon">${ico('lock',18)}</div><input id="a-pass" type="password" placeholder="কমপক্ষে ৬ অক্ষর" /></div>
-    ${!isLogin?`<div id="pass-strength" class="pass-strength"><span></span><span></span><span></span><span></span></div>`:''}
-    <button class="auth-btn" id="auth-submit">${isLogin?ico('shield',16)+' লগইন':' '+ico('userPlus',16)+' রেজিস্টার'}</button>
-  `;
-}
-
-function showAuthError(msg){
-  const el=document.getElementById('auth-error');
-  if(el){el.textContent=msg;el.style.display='block';el.style.animation='none';setTimeout(()=>el.style.animation='shake .4s',10)}
-}
-function showAuthSuccess(msg){
-  const el=document.getElementById('auth-success');
-  if(el){el.textContent=msg;el.style.display='block'}
-}
-
-async function handleAuthSubmit(){
-  const email=document.getElementById('a-email')?.value.trim();
-  const pass=document.getElementById('a-pass')?.value;
-  const name=document.getElementById('a-name')?.value.trim();
-  const btn=document.getElementById('auth-submit');
-  document.getElementById('auth-error').style.display='none';
-  document.getElementById('auth-success').style.display='none';
-  if(!email){showAuthError('ইমেইল দিন');return}
-  if(state.authMode!=='reset'&&(!pass||pass.length<6)){showAuthError('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর');return}
-  if(state.authMode==='register'&&(!name||name.length<2)){showAuthError('নাম কমপক্ষে ২ অক্ষর');return}
-  btn.disabled=true;btn.innerHTML='<span class="spinner-sm"></span> অপেক্ষা করুন...';
+async function updateDB(updater){
   try{
-    if(state.authMode==='reset'){
-      await sendPasswordResetEmail(auth,email);
-      showAuthSuccess('রিসেট লিংক পাঠানো হয়েছে! ইমেইল চেক করুন।');
-      state.authMode='login';
-      setTimeout(()=>renderAuth(),1500);
-      return;
-    }
-    if(state.authMode==='register'){
-      const cred=await createUserWithEmailAndPassword(auth,email,pass);
-      await updateProfile(cred.user,{displayName:name});
-      notify('success','রেজিস্ট্রেশন সফল','স্বাগতম!');
-    }else{
-      await signInWithEmailAndPassword(auth,email,pass);
-      notify('success','লগইন সফল','স্বাগতম!');
-    }
-  }catch(e){
-    let msg=e.message||'সমস্যা';
-    if(e.code==='auth/email-already-in-use')msg='এই ইমেইল ইতিমধ্যে ব্যবহৃত';
-    if(e.code==='auth/invalid-email')msg='ইমেইল সঠিক নয়';
-    if(e.code==='auth/weak-password')msg='পাসওয়ার্ড দুর্বল (কমপক্ষে ৬ অক্ষর)';
-    if(e.code==='auth/user-not-found')msg='ব্যবহারকারী পাওয়া যায়নি';
-    if(e.code==='auth/wrong-password')msg='পাসওয়ার্ড ভুল';
-    if(e.code==='auth/invalid-credential')msg='ইমেইল বা পাসওয়ার্ড ভুল';
-    if(e.code==='auth/too-many-requests')msg='অনেক চেষ্টা — পরে করুন';
-    if(e.code==='auth/network-request-failed')msg='নেটওয়ার্ক সমস্যা';
-    showAuthError(msg);
-  }finally{
-    btn.disabled=false;btn.innerHTML=state.authMode==='login'?'লগইন':'রেজিস্টার';
-  }
-}
-
-async function handleLogout(){
-  try{await signOut(auth);notify('info','লগআউট সম্পন্ন');state.user=null;state.db=emptyDB();renderAuth()}catch(e){notify('error','লগআউট ব্যর্থ',e.message)}
+    const next=updater(state.db);
+    state.db=next;
+    saveCachedDB(state.user?.uid,next);
+    renderAll();
+    saveToFirebase(next);
+  }catch(e){console.error('updateDB error',e);notify('error','আপডেট ব্যর্থ',e.message)}
 }
 
 /* ==================== TOAST ==================== */
@@ -665,11 +624,11 @@ function applyTheme(){document.documentElement.classList.toggle('dark',state.db.
 /* ==================== METRICS ==================== */
 function computeMetrics(){
   const db=state.db;const tKey=dateKey();const yKey=yesterday();
-  let salesToday=0,salesYesterday=0,salesTotal=0,salesCashToday=0,profitToday=0,grossProfitTotal=0,totalCashInSales=0;
+  let salesToday=0,salesYesterday=0,salesTotal=0,salesCashToday=0,profitToday=0,grossProfitTotal=0;
   const methodCF={cash:0,bkash:0,nagad:0,bank:0};
   const pQty=new Map();
   for(const s of db.sales){
-    salesTotal+=s.totalAmount;totalCashInSales+=s.paidAmount;grossProfitTotal+=s.profit;
+    salesTotal+=s.totalAmount;grossProfitTotal+=s.profit;
     if(s.paidAmount>0){if(s.paymentMethod==='bkash')methodCF.bkash+=s.paidAmount;else if(s.paymentMethod==='nagad')methodCF.nagad+=s.paidAmount;else if(s.paymentMethod==='bank')methodCF.bank+=s.paidAmount;else methodCF.cash+=s.paidAmount}
     for(const it of s.items){const c=pQty.get(it.productId)||{name:it.productName,qty:0,revenue:0};c.qty+=it.qty;c.revenue+=it.lineTotal;pQty.set(it.productId,c)}
     if(s.dateKey===tKey){salesToday+=s.totalAmount;salesCashToday+=s.paidAmount;profitToday+=s.profit}
@@ -709,20 +668,22 @@ function computeMetrics(){
     const label=new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'short'}).format(d);
     chartPoints.push({dateKey:dk,label,sales:db.sales.filter(s=>s.dateKey===dk).reduce((a,b)=>a+b.totalAmount,0),purchases:db.purchases.filter(p=>p.dateKey===dk).reduce((a,b)=>a+b.totalAmount,0),expenses:db.expenses.filter(e=>e.dateKey===dk).reduce((a,b)=>a+b.amount,0)});
   }
-  return{salesToday,salesYesterday,salesTotal,salesCashToday,profitToday,netProfitToday:profitToday-expToday,totalCashInSales,purCashToday,expTotal,expToday,dueCollToday,supPaidToday,todayNetCashflow:salesCashToday+dueCollToday-purCashToday-supPaidToday-expToday,netProfitTotal,totalCustDue,totalSupDue,stockValue,totalStockUnits,lowStock,methodCF,totalCash,netWorth,topProducts,topDueCust,expByCat,chartPoints};
+  return{salesToday,salesYesterday,salesTotal,salesCashToday,profitToday,netProfitToday:profitToday-expToday,purCashToday,expTotal,expToday,dueCollToday,supPaidToday,todayNetCashflow:salesCashToday+dueCollToday-purCashToday-supPaidToday-expToday,netProfitTotal,totalCustDue,totalSupDue,stockValue,totalStockUnits,lowStock,methodCF,totalCash,netWorth,topProducts,topDueCust,expByCat,chartPoints};
 }
 
 /* ==================== RENDER ==================== */
 function renderAll(){
   if(!state.user){renderAuth();return}
-  document.getElementById('auth-screen').style.display='none';
-  document.getElementById('app').style.display='flex';
+  const auth=document.getElementById('auth-screen');
+  if(auth)auth.style.display='none';
+  const app=document.getElementById('app');
+  if(app)app.style.display='flex';
   applyTheme();
-  renderSidebar();
-  renderHeader();
-  renderMain();
-  renderMobileNav();
-  renderSidebarFooter();
+  try{renderSidebar()}catch(e){console.error('sidebar',e)}
+  try{renderHeader()}catch(e){console.error('header',e)}
+  try{renderMain()}catch(e){console.error('main',e)}
+  try{renderMobileNav()}catch(e){console.error('mobilenav',e)}
+  try{renderSidebarFooter()}catch(e){console.error('sidebarfooter',e)}
 }
 
 function renderSidebar(){
@@ -759,6 +720,7 @@ function renderHeader(){
       <div style="font-size:15px;font-weight:700" class="truncate">${esc(tabLabel)}</div>
       <div style="font-size:11px;color:var(--text-subtle)" class="truncate">${esc(state.db.settings.shopName)} · আজ ${esc(money(m.salesToday,sym))}</div>
     </div>
+    <button class="btn btn-ghost btn-icon" id="open-search" title="খুঁজুন (Ctrl+K)">${ico('search',18)}</button>
     <div style="display:flex;gap:8px;align-items:center">
       <span class="sync-badge ${state.isOnline?'online':'offline'}">${ico(state.isOnline?'wifi':'wifiOff',12)} ${state.isOnline?'অনলাইন':'অফলাইন'}</span>
       ${state.isAdmin?`<span class="badge violet">${ico('shield',10)} অ্যাডমিন</span>`:''}
@@ -767,6 +729,8 @@ function renderHeader(){
   `;
   const mt=document.getElementById('menu-toggle');
   if(mt&&window.innerWidth<=1024){mt.style.display='inline-flex';mt.onclick=openSidebar}
+  const os=document.getElementById('open-search');
+  if(os)os.onclick=openSearch;
 }
 
 function renderMobileNav(){
@@ -810,12 +774,12 @@ function renderMain(){
       case 'admin_data':html=adminDataHtml();break;
       default:html='<div class="empty-state">পাওয়া যায়নি</div>';
     }
-  }catch(e){html=`<div class="empty-state" style="color:var(--rose)">ত্রুটি: ${esc(e.message)}</div>`}
+  }catch(e){html=`<div class="empty-state" style="color:var(--rose)">ত্রুটি: ${esc(e.message)}</div>`;console.error(e)}
   main.innerHTML=html;
   attachHandlers();
 }
 
-/* ==================== PAGE: DASHBOARD ==================== */
+/* ==================== DASHBOARD ==================== */
 function dashboardHtml(m,sym){
   const salesTrend=m.salesYesterday>0?((m.salesToday-m.salesYesterday)/m.salesYesterday*100):0;
   return `
@@ -885,7 +849,7 @@ function chartHtml(data,sym){
   return `<div class="chart-legend"><div class="legend-items"><span><span class="legend-dot" style="background:var(--emerald)"></span>বিক্রি</span><span><span class="legend-dot" style="background:var(--sky)"></span>ক্রয়</span><span><span class="legend-dot" style="background:var(--amber)"></span>খরচ</span></div></div><svg viewBox="0 0 ${cw} ${ch}" class="chart-svg">${grid}${bars}</svg>`;
 }
 
-/* ==================== PAGE: POS ==================== */
+/* ==================== POS ==================== */
 function posHtml(m,sym){
   const sum=posSummary();
   const prods=state.db.products.filter(p=>{
@@ -983,7 +947,7 @@ async function completeSale(mode='save'){
 }
 function sym(){return state.db.settings.currencySymbol||'৳'}
 
-/* ==================== PAGE: PURCHASE ==================== */
+/* ==================== PURCHASE ==================== */
 function purchaseHtml(m,sym){
   const sum=buySum();
   const prods=state.db.products.filter(p=>matchQ(state.buyProductSearch,[p.name,p.sku]));
@@ -1053,7 +1017,7 @@ async function completePurchase(){
   notify('success',`ক্রয় ${bill}`);
 }
 
-/* ==================== PAGE: PRODUCTS ==================== */
+/* ==================== PRODUCTS ==================== */
 function productsHtml(m,sym){
   const list=state.db.products.filter(p=>{
     if(state.productCategoryFilter!=='all'&&p.category!==state.productCategoryFilter)return false;
@@ -1077,7 +1041,7 @@ function productsHtml(m,sym){
   `;
 }
 
-/* ==================== PAGE: SALES ==================== */
+/* ==================== SALES ==================== */
 function salesHtml(m,sym){
   const list=state.db.sales.filter(s=>{
     if(!matchP(s.dateKey,state.salesPeriod))return false;
@@ -1162,7 +1126,7 @@ function expensesHtml(m,sym){
   `;
 }
 
-/* ==================== PAGE: CALCULATOR ==================== */
+/* ==================== CALCULATOR ==================== */
 function calculatorHtml(){
   return `
     <div class="calc-wrap">
@@ -1221,7 +1185,7 @@ function calculatorHtml(){
   `;
 }
 
-/* ==================== PAGE: REPORTS ==================== */
+/* ==================== REPORTS ==================== */
 function reportsHtml(m,sym){
   const db=state.db;
   const period=state.reportPeriod;
@@ -1299,7 +1263,7 @@ function settingsHtml(m,sym){
       </div>
       <div class="card">
         <div class="card-header"><div class="card-title">${ico('database',18)} ডেটা ম্যানেজমেন্ট</div></div>
-        <p class="fs-12 text-muted mb-16">সব ডেটা রিয়েল-টাইম Firebase-এ সেভ হয়। চাইলে JSON ব্যাকআপ নিতে পারেন।</p>
+        <p class="fs-12 text-muted mb-16">সব ডেটা রিয়েল-টাইম Firebase + লোকাল ক্যাশে সেভ হয়।</p>
         <button class="btn btn-secondary btn-block mb-16" onclick="window.__exportData()">${ico('download',14)} ডেটা এক্সপোর্ট</button>
         <input type="file" id="import-file" accept=".json" style="display:none" />
         <button class="btn btn-secondary btn-block" onclick="document.getElementById('import-file').click()">${ico('upload',14)} ডেটা ইমপোর্ট</button>
@@ -1308,7 +1272,7 @@ function settingsHtml(m,sym){
   `;
 }
 
-/* ==================== PAGE: ADMIN ==================== */
+/* ==================== ADMIN ==================== */
 function adminDashboardHtml(m,sym){
   return `
     <div class="stats-grid">
@@ -1324,7 +1288,7 @@ function adminDashboardHtml(m,sym){
     <div class="card mt-16">
       <div class="card-header"><div class="card-title">${ico('users2',18)} সাম্প্রতিক ইউজার</div></div>
       <div class="table-wrap"><table class="data"><thead><tr><th>UID</th><th>ইমেইল</th><th>নাম</th><th>অ্যাকশন</th></tr></thead><tbody>
-        ${state.adminUsers.slice(0,10).map(u=>`<tr><td class="mono fs-11">${esc(u.uid.slice(0,10))}...</td><td>${esc(u.email)}</td><td>${esc(u.profile?.name||'—')}</td><td><button class="btn btn-secondary btn-sm" onclick="window.__viewUser('${esc(u.uid)}')">দেখুন</button></td></tr>`).join('')}
+        ${state.adminUsers.slice(0,10).map(u=>`<tr><td class="mono fs-11">${esc(u.uid.slice(0,10))}...</td><td>${esc(u.email)}</td><td>${esc(u.profile?.name||'—')}</td><td><button class="btn btn-secondary btn-sm" onclick="window.__viewUser('${esc(u.uid)}')">দেখুন</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty-state">ইউজার নেই</td></tr>'}
       </tbody></table></div>
     </div>
   `;
@@ -1346,7 +1310,7 @@ function adminUsersHtml(){
 function adminDataHtml(){
   if(!state.adminSelectedUser)return `<div class="card"><div class="empty-state">ইউজার প্যানেল থেকে একজনকে সিলেক্ট করুন</div></div>`;
   const u=state.adminSelectedUser;const d=state.adminUserData;
-  if(!d)return `<div class="card"><div class="empty-state"><span class="spinner-sm" style="border-color:var(--emerald);border-top-color:transparent"></span> লোড হচ্ছে...</div></div>`;
+  if(!d)return `<div class="card"><div class="empty-state"><span class="spinner-dark"></span> লোড হচ্ছে...</div></div>`;
   const sym=d.settings?.currencySymbol||'৳';
   return `
     <div class="card">
@@ -1373,12 +1337,13 @@ function adminDataHtml(){
 }
 
 async function loadAdminUsers(){
+  if(!firebaseReady)return;
   try{
-    const snap=await get(ref(rtdb,'users'));
+    const snap=await Promise.race([get(ref(rtdb,'users')),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),8000))]);
     if(!snap.exists()){state.adminUsers=[];return}
     const val=snap.val();
     state.adminUsers=Object.entries(val).map(([uid,obj])=>({uid,email:obj.profile?.email||'',profile:obj.profile||{},data:obj.data||null}));
-  }catch(e){state.adminUsers=[];notify('error','লোড ব্যর্থ',e.message)}
+  }catch(e){state.adminUsers=[];console.error('loadAdminUsers',e)}
 }
 
 async function viewUserAsAdmin(uid){
@@ -1418,35 +1383,23 @@ async function adminDeleteData(){
   }});
 }
 
-/* ==================== MODAL & ACTIONS ==================== */
+/* ==================== MODAL ==================== */
 function openModal(c){
   state.modal=c;
   const root=document.getElementById('modal-root');
   root.innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)window.__closeModal()"><div class="modal-box ${c.wide?'wide':''}"><div class="modal-header"><div class="modal-title">${c.title||''}</div><button class="btn btn-ghost btn-icon" onclick="window.__closeModal()">${ico('x',18)}</button></div><div class="modal-body">${c.body||''}</div>${c.footer?`<div class="modal-footer">${c.footer}</div>`:''}</div></div>`;
 }
-function closeModal(){
-  state.modal=null;
-  document.getElementById('modal-root').innerHTML='';
-}
+function closeModal(){state.modal=null;document.getElementById('modal-root').innerHTML=''}
 function openConfirm(c){
   state.modal={...c,isConfirm:true};
   const root=document.getElementById('modal-root');
   root.innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)window.__closeModal()"><div class="modal-box"><div class="modal-body" style="text-align:center"><div style="width:56px;height:56px;border-radius:50%;background:var(--rose-soft);color:var(--rose);display:grid;place-items:center;margin:0 auto 16px">${ico('alert',26)}</div><div style="font-size:17px;font-weight:700;margin-bottom:8px">${esc(c.title||'নিশ্চিত?')}</div><div class="fs-12 text-muted">${esc(c.message||'')}</div></div><div class="modal-footer" style="justify-content:center"><button class="btn btn-secondary" onclick="window.__closeModal()">বাতিল</button><button class="btn ${c.danger?'btn-danger':'btn-primary'}" onclick="window.__confirmOk()">হ্যাঁ, নিশ্চিত</button></div></div></div>`;
 }
-function closeModal(){
-  state.modal=null;
-  document.getElementById('modal-root').innerHTML='';
-}
-function confirmOk(){
-  if(state.modal?.onConfirm)state.modal.onConfirm();
-  closeModal();
-}
+function confirmOk(){if(state.modal?.onConfirm)state.modal.onConfirm();closeModal()}
 
 /* ==================== PRODUCT MODAL ==================== */
 function openProductModal(id){
   const p=id?state.db.products.find(x=>x.id===id):null;
-  const sym=state.db.settings.currencySymbol;
-  const title=p?'পণ্য এডিট':'নতুন পণ্য';
   const body=`
     <div class="form-row"><label>পণ্যের নাম</label><input id="pm-name" value="${esc(p?.name||'')}" placeholder="যেমন: চিনি" /></div>
     <div class="form-grid">
@@ -1463,9 +1416,8 @@ function openProductModal(id){
     </div>
     <div class="form-row"><label>SKU/কোড (ঐচ্ছিক)</label><input id="pm-sku" value="${esc(p?.sku||'')}" /></div>
   `;
-  openModal({title,body,footer:`<button class="btn btn-secondary" onclick="window.__closeModal()">বাতিল</button><button class="btn btn-primary" onclick="window.__saveProduct('${esc(id||'')}')">সেভ</button>`});
+  openModal({title:p?'পণ্য এডিট':'নতুন পণ্য',body,footer:`<button class="btn btn-secondary" onclick="window.__closeModal()">বাতিল</button><button class="btn btn-primary" onclick="window.__saveProduct('${esc(id||'')}')">সেভ</button>`});
 }
-
 function saveProduct(id){
   const name=document.getElementById('pm-name').value.trim();
   if(!name){notify('warning','পণ্যের নাম দিন');return}
@@ -1480,25 +1432,21 @@ function saveProduct(id){
     sku:document.getElementById('pm-sku').value.trim(),
   };
   updateDB(db=>{
-    if(id){
-      return{...db,products:db.products.map(p=>p.id===id?{...p,...data}:p)};
-    }else{
-      return{...db,products:[{id:uid('prod'),...data,createdAt:new Date().toISOString()},...db.products]};
-    }
+    if(id)return{...db,products:db.products.map(p=>p.id===id?{...p,...data}:p)};
+    return{...db,products:[{id:uid('prod'),...data,createdAt:new Date().toISOString()},...db.products]};
   });
   closeModal();
   notify('success',id?'পণ্য আপডেট হয়েছে':'পণ্য যোগ হয়েছে');
 }
 
-/* ==================== PARTY MODAL ==================== */
+/* ==================== PARTY / SETTLEMENT / EXPENSE ==================== */
 function openPartyModal(type){
-  const title=type==='customer'?'নতুন কাস্টমার':'নতুন সাপ্লায়ার';
   const body=`
     <div class="form-row"><label>নাম</label><input id="party-name" placeholder="নাম" /></div>
     <div class="form-row"><label>মোবাইল</label><input id="party-phone" placeholder="01XXXXXXXXX" /></div>
     <div class="form-row"><label>প্রাথমিক ব্যালেন্স</label><input id="party-balance" type="number" value="0" /></div>
   `;
-  openModal({title,body,footer:`<button class="btn btn-secondary" onclick="window.__closeModal()">বাতিল</button><button class="btn btn-primary" onclick="window.__saveParty('${esc(type)}')">সেভ</button>`});
+  openModal({title:type==='customer'?'নতুন কাস্টমার':'নতুন সাপ্লায়ার',body,footer:`<button class="btn btn-secondary" onclick="window.__closeModal()">বাতিল</button><button class="btn btn-primary" onclick="window.__saveParty('${esc(type)}')">সেভ</button>`});
 }
 function saveParty(type){
   const name=document.getElementById('party-name').value.trim();
@@ -1506,11 +1454,9 @@ function saveParty(type){
   const phone=document.getElementById('party-phone').value.trim();
   const balance=Number(document.getElementById('party-balance').value)||0;
   updateDB(db=>({...db,parties:[{id:uid(type==='customer'?'cust':'sup'),type,name,phone,balance,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()},...db.parties]}));
-  closeModal();
-  notify('success','যোগ হয়েছে');
+  closeModal();notify('success','যোগ হয়েছে');
 }
 
-/* ==================== SETTLEMENT MODAL ==================== */
 function openSettlementModal(partyId){
   const parties=state.db.parties;
   const body=`
@@ -1529,19 +1475,15 @@ function saveSettlement(){
   if(amount<=0){notify('warning','টাকার পরিমাণ দিন');return}
   const party=state.db.parties.find(p=>p.id===partyId);
   if(!party){notify('error','পার্টি পাওয়া যায়নি');return}
-  const now=new Date().toISOString();
-  const dk=dateKey();
-  const sign=party.type==='customer'?1:-1;
+  const now=new Date().toISOString();const dk=dateKey();
   updateDB(db=>{
     const updatedParties=db.parties.map(p=>p.id===partyId?{...p,balance:Math.max(0,p.balance-amount),updatedAt:now}:p);
     const settlement={id:uid('set'),partyType:party.type,partyId:party.id,partyName:party.name,amount,paymentMethod:method,dateISO:now,dateKey:dk,note,createdAt:now};
     return{...db,parties:updatedParties,settlements:[settlement,...db.settlements],activityLog:[{id:uid('act'),timestamp:now,actionType:party.type==='customer'?'due_collection':'supplier_payment',title:party.type==='customer'?`আদায়: ${party.name}`:`পরিশোধ: ${party.name}`,details:money(amount,sym()),amount},...(db.activityLog||[]).slice(0,299)]};
   });
-  closeModal();
-  notify('success',party.type==='customer'?'আদায় সম্পন্ন':'পরিশোধ সম্পন্ন');
+  closeModal();notify('success',party.type==='customer'?'আদায় সম্পন্ন':'পরিশোধ সম্পন্ন');
 }
 
-/* ==================== EXPENSE MODAL ==================== */
 function openExpenseModal(){
   const body=`
     <div class="form-row"><label>শিরোনাম</label><input id="exp-title" placeholder="যেমন: দোকান ভাড়া" /></div>
@@ -1562,16 +1504,14 @@ function saveExpense(){
   const now=new Date().toISOString();
   const expense={id:uid('exp'),title,category:document.getElementById('exp-cat').value,amount,paymentMethod:document.getElementById('exp-method').value,note:document.getElementById('exp-note').value.trim(),dateISO:now,dateKey:dateKey(),createdAt:now};
   updateDB(db=>({...db,expenses:[expense,...db.expenses],activityLog:[{id:uid('act'),timestamp:now,actionType:'expense',title:`খরচ: ${title}`,details:money(amount,sym()),amount},...(db.activityLog||[]).slice(0,299)]}));
-  closeModal();
-  notify('success','খরচ যোগ হয়েছে');
+  closeModal();notify('success','খরচ যোগ হয়েছে');
 }
 
 /* ==================== EXPORT/IMPORT ==================== */
 function exportData(){
   const blob=new Blob([JSON.stringify(state.db,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=`hisabkhata_backup_${dateKey()}.json`;a.click();
+  const a=document.createElement('a');a.href=url;a.download=`hisabkhata_backup_${dateKey()}.json`;a.click();
   URL.revokeObjectURL(url);
   notify('success','ডেটা এক্সপোর্ট হয়েছে');
 }
@@ -1596,11 +1536,10 @@ function triggerPrint(sale){
   if(!w){notify('warning','পপ-আপ ব্লকড');return}
   const itemsHtml=sale.items.map(it=>`<tr><td>${esc(it.productName)}</td><td style="text-align:center">${it.qty}</td><td style="text-align:right">${esc(money(it.unitPrice,sym))}</td><td style="text-align:right">${esc(money(it.lineTotal,sym))}</td></tr>`).join('');
   w.document.write(`<!DOCTYPE html><html><head><title>${esc(sale.invoiceNo)}</title><style>body{font-family:'Hind Siliguri',sans-serif;padding:16px;font-size:13px}h2{text-align:center;margin:0 0 4px}.sub{text-align:center;font-size:11px;color:#666;margin-bottom:14px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px dashed #ccc;padding:6px 4px;font-size:12px}th{text-align:left}.tot{border-top:2px solid #000;font-weight:700;font-size:14px}.foot{text-align:center;font-size:10px;color:#888;margin-top:16px}</style></head><body><h2>${esc(state.db.settings.shopName)}</h2><div class="sub">${esc(state.db.settings.shopSubtitle||'')}${state.db.settings.phone?' · '+esc(state.db.settings.phone):''}</div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px"><span>চালান: ${esc(sale.invoiceNo)}</span><span>${esc(fmtDT(sale.dateISO))}</span></div><div style="font-size:12px;margin-bottom:10px">ক্রেতা: ${esc(sale.customerName)}${sale.customerPhone?' · '+esc(sale.customerPhone):''}</div><table><thead><tr><th>পণ্য</th><th>পরিমাণ</th><th style="text-align:right">দর</th><th style="text-align:right">মোট</th></tr></thead><tbody>${itemsHtml}</tbody></table><div style="margin-top:12px"><div style="display:flex;justify-content:space-between;padding:3px 0"><span>উপমোট</span><span>${esc(money(sale.subtotal,sym))}</span></div>${sale.discount?`<div style="display:flex;justify-content:space-between;padding:3px 0"><span>ছাড়</span><span>- ${esc(money(sale.discount,sym))}</span></div>`:''}<div class="tot" style="display:flex;justify-content:space-between;padding:6px 0"><span>সর্বমোট</span><span>${esc(money(sale.totalAmount,sym))}</span></div><div style="display:flex;justify-content:space-between;padding:3px 0"><span>পরিশোধ</span><span>${esc(money(sale.paidAmount,sym))}</span></div>${sale.dueAmount>0?`<div style="display:flex;justify-content:space-between;padding:3px 0;color:#dc2626;font-weight:700"><span>বাকি</span><span>${esc(money(sale.dueAmount,sym))}</span></div>`:''}</div><div class="foot">ধন্যবাদ! আবার আসবেন</div></body></html>`);
-  w.document.close();
-  w.print();
+  w.document.close();w.print();
 }
 
-/* ==================== CONFIRM DELETE ==================== */
+/* ==================== DELETE ==================== */
 function deleteProduct(id){
   const p=state.db.products.find(x=>x.id===id);
   openConfirm({title:'পণ্য ডিলিট?',message:`${p?.name} মুছে যাবে।`,danger:true,onConfirm:()=>{
@@ -1612,10 +1551,7 @@ function deleteSale(id){
   const s=state.db.sales.find(x=>x.id===id);
   openConfirm({title:'বিক্রি ডিলিট?',message:`${s?.invoiceNo} মুছে যাবে এবং স্টক ফেরত যাবে।`,danger:true,onConfirm:()=>{
     updateDB(db=>{
-      const products=db.products.map(p=>{
-        const it=s.items.find(i=>i.productId===p.id);
-        return it?{...p,stock:p.stock+it.qty}:p;
-      });
+      const products=db.products.map(p=>{const it=s.items.find(i=>i.productId===p.id);return it?{...p,stock:p.stock+it.qty}:p});
       return{...db,products,sales:db.sales.filter(x=>x.id!==id),trash:[{id:uid('trash'),type:'sale',label:s.invoiceNo,summary:s.customerName,data:s,deletedAt:new Date().toISOString()},...(db.trash||[])]};
     });
     notify('success','বিক্রি ডিলিট হয়েছে');
@@ -1635,75 +1571,60 @@ function deleteExpense(id){
   }});
 }
 
+/* ==================== SEARCH ==================== */
+function openSearch(){
+  state.searchOpen=true;state.searchQuery='';
+  const root=document.getElementById('search-root');
+  root.innerHTML=`<div class="search-overlay" onclick="if(event.target===this)window.__closeSearch()"><div class="search-panel"><div class="search-input-wrap">${ico('search',20)}<input id="global-search" placeholder="পণ্য, কাস্টমার, চালান, বিল..." autofocus /><button class="btn btn-ghost btn-icon" onclick="window.__closeSearch()">${ico('x',18)}</button></div><div class="search-results" id="search-results"></div></div></div>`;
+  const inp=document.getElementById('global-search');
+  inp.focus();
+  inp.oninput=debounce(()=>{state.searchQuery=inp.value;renderSearchResults()},200);
+  renderSearchResults();
+}
+function closeSearch(){state.searchOpen=false;document.getElementById('search-root').innerHTML=''}
+function renderSearchResults(){
+  const r=document.getElementById('search-results');if(!r)return;
+  const q=state.searchQuery.trim();
+  if(!q){r.innerHTML='<div class="search-empty">টাইপ করুন... (পণ্য, কাস্টমার, চালান)</div>';return}
+  const results=[];
+  state.db.products.forEach(p=>{if(matchQ(q,[p.name,p.sku,p.category]))results.push({type:'পণ্য',label:p.name,sub:`${p.stock} ${p.unit} · ${money(p.salePrice)}`,icon:'boxes',tab:'products'})});
+  state.db.parties.forEach(p=>{if(matchQ(q,[p.name,p.phone]))results.push({type:p.type==='customer'?'কাস্টমার':'সাপ্লায়ার',label:p.name,sub:p.phone||'',icon:p.type==='customer'?'users':'truck',tab:p.type==='customer'?'customers':'suppliers'})});
+  state.db.sales.forEach(s=>{if(matchQ(q,[s.invoiceNo,s.customerName]))results.push({type:'বিক্রি',label:s.invoiceNo,sub:`${s.customerName} · ${money(s.totalAmount)}`,icon:'receipt',tab:'sales'})});
+  state.db.purchases.forEach(p=>{if(matchQ(q,[p.billNo,p.supplierName]))results.push({type:'ক্রয়',label:p.billNo,sub:`${p.supplierName} · ${money(p.totalAmount)}`,icon:'clipboard',tab:'purchase_history'})});
+  if(results.length===0){r.innerHTML='<div class="search-empty">কিছু পাওয়া যায়নি</div>';return}
+  r.innerHTML=results.slice(0,20).map(x=>`<div class="search-result" onclick="window.__gotoTab('${esc(x.tab)}')"><div class="sr-icon">${ico(x.icon,18)}</div><div style="flex:1"><div class="fw-700 fs-12">${esc(x.label)}</div><div class="fs-11 text-subtle">${esc(x.type)} · ${esc(x.sub)}</div></div></div>`).join('');
+}
+
 /* ==================== SIDEBAR ==================== */
 function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sidebar-overlay').classList.add('active')}
 function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.remove('active')}
 
 /* ==================== ATTACH HANDLERS ==================== */
 function attachHandlers(){
-  const main=document.getElementById('main-content');
-  if(!main)return;
-
-  // Tabs
+  const main=document.getElementById('main-content');if(!main)return;
   main.querySelectorAll('[data-cd]').forEach(b=>{b.onclick=()=>{state.chartDays=Number(b.dataset.cd);renderAll()}});
   main.querySelectorAll('[data-report-period]').forEach(b=>{b.onclick=()=>{state.reportPeriod=b.dataset.reportPeriod;renderMain()}});
-
-  // POS
   main.querySelectorAll('[data-add-pos]').forEach(b=>{b.onclick=()=>addToPos(b.dataset.addPos)});
-  main.querySelectorAll('[data-pos-q]').forEach(b=>{b.onclick=()=>{
-    const id=b.dataset.posQ;const n=Number(b.dataset.d);
-    const it=state.posCart.find(i=>i.productId===id);
-    if(it)updatePosQty(id,it.qty+n);
-  }});
+  main.querySelectorAll('[data-pos-q]').forEach(b=>{b.onclick=()=>{const id=b.dataset.posQ;const n=Number(b.dataset.d);const it=state.posCart.find(i=>i.productId===id);if(it)updatePosQty(id,it.qty+n)}});
   main.querySelectorAll('[data-sale]').forEach(b=>{b.onclick=()=>completeSale(b.dataset.sale)});
-
-  // Purchase
   main.querySelectorAll('[data-add-buy]').forEach(b=>{b.onclick=()=>addToBuy(b.dataset.addBuy)});
-  main.querySelectorAll('[data-buy-q]').forEach(b=>{b.onclick=()=>{
-    const id=b.dataset.buyQ;const n=Number(b.dataset.d);
-    const it=state.buyItems.find(i=>i.productId===id);
-    if(it)updateBuyQty(id,it.qty+n);
-  }});
-  const cp=document.getElementById('complete-purchase');
-  if(cp)cp.onclick=completePurchase;
-
-  // Products
-  const ap=document.getElementById('add-product');
-  if(ap)ap.onclick=()=>openProductModal(null);
+  main.querySelectorAll('[data-buy-q]').forEach(b=>{b.onclick=()=>{const id=b.dataset.buyQ;const n=Number(b.dataset.d);const it=state.buyItems.find(i=>i.productId===id);if(it)updateBuyQty(id,it.qty+n)}});
+  const cp=document.getElementById('complete-purchase');if(cp)cp.onclick=completePurchase;
+  const ap=document.getElementById('add-product');if(ap)ap.onclick=()=>openProductModal(null);
   main.querySelectorAll('[data-edit-prod]').forEach(b=>{b.onclick=()=>openProductModal(b.dataset.editProd)});
   main.querySelectorAll('[data-del-prod]').forEach(b=>{b.onclick=()=>deleteProduct(b.dataset.delProd)});
-
-  // Sales
-  main.querySelectorAll('[data-print-sale]').forEach(b=>{b.onclick=()=>{
-    const s=state.db.sales.find(x=>x.id===b.dataset.printSale);
-    triggerPrint(s);
-  }});
+  main.querySelectorAll('[data-print-sale]').forEach(b=>{b.onclick=()=>{const s=state.db.sales.find(x=>x.id===b.dataset.printSale);triggerPrint(s)}});
   main.querySelectorAll('[data-del-sale]').forEach(b=>{b.onclick=()=>deleteSale(b.dataset.delSale)});
-
-  // Parties
   main.querySelectorAll('[data-add-party]').forEach(b=>{b.onclick=()=>openPartyModal(b.dataset.addParty)});
   main.querySelectorAll('[data-del-party]').forEach(b=>{b.onclick=()=>deleteParty(b.dataset.delParty)});
   main.querySelectorAll('[data-settle-party]').forEach(b=>{b.onclick=()=>openSettlementModal(b.dataset.settleParty)});
-
-  // Expenses
-  const ae=document.getElementById('add-expense');
-  if(ae)ae.onclick=openExpenseModal;
+  const ae=document.getElementById('add-expense');if(ae)ae.onclick=openExpenseModal;
   main.querySelectorAll('[data-del-exp]').forEach(b=>{b.onclick=()=>deleteExpense(b.dataset.delExp)});
-
-  // Settlement
-  const as=document.getElementById('add-settlement');
-  if(as)as.onclick=()=>openSettlementModal(null);
-
-  // Trash
+  const as=document.getElementById('add-settlement');if(as)as.onclick=()=>openSettlementModal(null);
   main.querySelectorAll('[data-restore]').forEach(b=>{b.onclick=()=>{
     const t=state.db.trash.find(x=>x.id===b.dataset.restore);if(!t)return;
     openConfirm({title:'রিস্টোর করবেন?',message:t.label,onConfirm:()=>{
-      updateDB(db=>{
-        let next={...db,trash:db.trash.filter(x=>x.id!==t.id)};
-        if(t.type==='product'&&t.data)next.products=[t.data,...next.products];
-        if(t.type==='sale'&&t.data)next.sales=[t.data,...next.sales];
-        return next;
-      });
+      updateDB(db=>{let next={...db,trash:db.trash.filter(x=>x.id!==t.id)};if(t.type==='product'&&t.data)next.products=[t.data,...next.products];if(t.type==='sale'&&t.data)next.sales=[t.data,...next.sales];return next});
       notify('success','রিস্টোর হয়েছে');
     }});
   }});
@@ -1713,33 +1634,24 @@ function attachHandlers(){
       notify('success','ডিলিট হয়েছে');
     }});
   }});
-
-  // Settings
   const ss=document.getElementById('save-settings');
   if(ss)ss.onclick=()=>{
     updateDB(db=>({...db,settings:{...db.settings,shopName:document.getElementById('s-name').value.trim(),shopSubtitle:document.getElementById('s-sub').value.trim(),phone:document.getElementById('s-phone').value.trim(),currencySymbol:document.getElementById('s-currency').value.trim()||'৳',address:document.getElementById('s-address').value.trim()}}));
     notify('success','সেটিংস সেভ হয়েছে');
   };
-  const imp=document.getElementById('import-file');
-  if(imp)imp.onchange=()=>{if(imp.files[0])importData(imp.files[0])};
-
-  // Calculator
+  const imp=document.getElementById('import-file');if(imp)imp.onchange=()=>{if(imp.files[0])importData(imp.files[0])};
   if(state.activeTab==='calculator'){
-    const exprEl=document.getElementById('calc-expr');
-    const resEl=document.getElementById('calc-result');
     main.querySelectorAll('[data-calctab]').forEach(b=>{b.onclick=()=>{state.calcTab=b.dataset.calctab;renderMain()}});
     main.querySelectorAll('[data-ckey]').forEach(b=>{b.onclick=()=>handleCalcKey(b.dataset.ckey)});
   }
-
-  // Admin
   const ru=document.getElementById('refresh-users');
   if(ru)ru.onclick=async()=>{await loadAdminUsers();renderMain();notify('info','ইউজার রিফ্রেশ হয়েছে')};
-  if(state.activeTab==='admin_users'||state.activeTab==='admin_dashboard'){
-    if(state.adminUsers.length===0)loadAdminUsers().then(()=>renderMain());
+  if((state.activeTab==='admin_users'||state.activeTab==='admin_dashboard')&&state.adminUsers.length===0){
+    loadAdminUsers().then(()=>renderMain()).catch(()=>{});
   }
 }
 
-/* ==================== CALCULATOR LOGIC ==================== */
+/* ==================== CALCULATOR ==================== */
 function handleCalcKey(k){
   const exprEl=document.getElementById('calc-expr');
   const resEl=document.getElementById('calc-result');
@@ -1751,18 +1663,117 @@ function handleCalcKey(k){
       const result=eval(state.calcExpr.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-'));
       const r=Number.isFinite(result)?Number(result.toFixed(10)):0;
       state.calcHistory=[{expr:state.calcExpr,result:String(r)},...state.calcHistory].slice(0,50);
+      saveCalcHistory();
       state.calcResult=String(r);state.calcExpr='';
       exprEl.textContent='';resEl.textContent=state.calcResult;
       renderMain();
     }catch{resEl.textContent='Error'}
     return;
   }
-  state.calcExpr+=k;
-  exprEl.textContent=state.calcExpr;
+  state.calcExpr+=k;exprEl.textContent=state.calcExpr;
   try{
     const r=eval(state.calcExpr.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-'));
     if(Number.isFinite(r))resEl.textContent=String(Number(r.toFixed(8)));
   }catch{}
+}
+
+/* ==================== AUTH ==================== */
+function renderAuth(){
+  const s=document.getElementById('auth-screen');
+  if(!s)return;
+  s.style.display='grid';
+  document.getElementById('app').style.display='none';
+  const isLogin=state.authMode==='login';
+  const isReset=state.authMode==='reset';
+  s.innerHTML=`
+    <div class="auth-card">
+      <div class="auth-logo">হি</div>
+      <div class="auth-title">হিসাবখাতা প্রো</div>
+      <div class="auth-sub">${isReset?'পাসওয়ার্ড রিসেট করুন':isLogin?'আপনার ব্যবসার ডিজিটাল হিসাব':'নতুন অ্যাকাউন্ট খুলুন'}</div>
+      ${!isReset?`<div class="auth-tabs"><button class="auth-tab ${isLogin?'active':''}" data-mode="login">লগইন</button><button class="auth-tab ${!isLogin?'active':''}" data-mode="register">রেজিস্ট্রেশন</button></div>`:''}
+      <div id="auth-error" class="auth-error"></div>
+      <div id="auth-success" class="auth-success"></div>
+      <div id="auth-form">${authFormHtml(isLogin,isReset)}</div>
+      <div class="auth-link">${isReset?`<a data-mode="login">লগইনে ফিরে যান</a>`:`<a data-mode="reset">পাসওয়ার্ড ভুলে গেছেন?</a>`}</div>
+    </div>
+  `;
+  s.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>{state.authMode=b.dataset.mode;renderAuth()}});
+  document.getElementById('auth-submit').onclick=handleAuthSubmit;
+  document.getElementById('auth-form').addEventListener('keydown',(e)=>{if(e.key==='Enter')handleAuthSubmit()});
+  const passInput=document.getElementById('a-pass');
+  if(passInput){
+    passInput.addEventListener('input',()=>{
+      const v=passInput.value;let score=0;
+      if(v.length>=6)score++;if(v.length>=10)score++;
+      if(/[A-Z]/.test(v)&&/[0-9]/.test(v))score++;if(/[^A-Za-z0-9]/.test(v))score++;
+      const el=document.getElementById('pass-strength');
+      if(el)el.className='pass-strength '+(score<=1?'weak':score<=2?'medium':'strong');
+    });
+  }
+}
+function authFormHtml(isLogin,isReset){
+  if(isReset)return `<div class="auth-field"><label>ইমেইল</label><div class="input-icon">${ico('mail',18)}</div><input id="a-email" type="email" placeholder="you@example.com" /></div><button class="auth-btn" id="auth-submit">${ico('key',16)} রিসেট লিংক পাঠান</button>`;
+  return `
+    ${!isLogin?`<div class="auth-field"><label>নাম</label><div class="input-icon">${ico('user',18)}</div><input id="a-name" placeholder="আপনার নাম" /></div>`:''}
+    <div class="auth-field"><label>ইমেইল</label><div class="input-icon">${ico('mail',18)}</div><input id="a-email" type="email" placeholder="you@example.com" /></div>
+    <div class="auth-field"><label>পাসওয়ার্ড</label><div class="input-icon">${ico('lock',18)}</div><input id="a-pass" type="password" placeholder="কমপক্ষে ৬ অক্ষর" /></div>
+    ${!isLogin?`<div id="pass-strength" class="pass-strength"><span></span><span></span><span></span><span></span></div>`:''}
+    <button class="auth-btn" id="auth-submit">${isLogin?ico('shield',16)+' লগইন':' '+ico('userPlus',16)+' রেজিস্টার'}</button>
+  `;
+}
+function showAuthError(msg){const el=document.getElementById('auth-error');if(el){el.textContent=msg;el.style.display='block';el.style.animation='none';setTimeout(()=>el.style.animation='shake .4s',10)}}
+function showAuthSuccess(msg){const el=document.getElementById('auth-success');if(el){el.textContent=msg;el.style.display='block'}}
+
+async function handleAuthSubmit(){
+  if(!firebaseReady){showAuthError('Firebase সংযোগ নেই');return}
+  const email=document.getElementById('a-email')?.value.trim();
+  const pass=document.getElementById('a-pass')?.value;
+  const name=document.getElementById('a-name')?.value.trim();
+  const btn=document.getElementById('auth-submit');
+  document.getElementById('auth-error').style.display='none';
+  document.getElementById('auth-success').style.display='none';
+  if(!email){showAuthError('ইমেইল দিন');return}
+  if(state.authMode!=='reset'&&(!pass||pass.length<6)){showAuthError('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর');return}
+  if(state.authMode==='register'&&(!name||name.length<2)){showAuthError('নাম কমপক্ষে ২ অক্ষর');return}
+  btn.disabled=true;btn.innerHTML='<span class="spinner-sm"></span> অপেক্ষা করুন...';
+  try{
+    if(state.authMode==='reset'){
+      await sendPasswordResetEmail(auth,email);
+      showAuthSuccess('রিসেট লিংক পাঠানো হয়েছে!');
+      state.authMode='login';setTimeout(()=>renderAuth(),1500);return;
+    }
+    if(state.authMode==='register'){
+      const cred=await createUserWithEmailAndPassword(auth,email,pass);
+      await updateProfile(cred.user,{displayName:name});
+      notify('success','রেজিস্ট্রেশন সফল','স্বাগতম!');
+    }else{
+      await signInWithEmailAndPassword(auth,email,pass);
+      notify('success','লগইন সফল','স্বাগতম!');
+    }
+  }catch(e){
+    let msg=e.message||'সমস্যা';
+    if(e.code==='auth/email-already-in-use')msg='এই ইমেইল ইতিমধ্যে ব্যবহৃত';
+    if(e.code==='auth/invalid-email')msg='ইমেইল সঠিক নয়';
+    if(e.code==='auth/weak-password')msg='পাসওয়ার্ড দুর্বল';
+    if(e.code==='auth/user-not-found')msg='ব্যবহারকারী পাওয়া যায়নি';
+    if(e.code==='auth/wrong-password')msg='পাসওয়ার্ড ভুল';
+    if(e.code==='auth/invalid-credential')msg='ইমেইল বা পাসওয়ার্ড ভুল';
+    if(e.code==='auth/too-many-requests')msg='অনেক চেষ্টা — পরে করুন';
+    if(e.code==='auth/network-request-failed')msg='নেটওয়ার্ক সমস্যা';
+    showAuthError(msg);
+  }finally{
+    btn.disabled=false;btn.innerHTML=state.authMode==='login'?'লগইন':'রেজিস্টার';
+  }
+}
+
+async function handleLogout(){
+  try{
+    if(firebaseReady)await signOut(auth);
+    notify('info','লগআউট সম্পন্ন');
+    state.user=null;state.db=emptyDB();
+    try{localStorage.removeItem(LS_USER)}catch{}
+    renderAuth();
+  }catch(e){notify('error','লগআউট ব্যর্থ',e.message)}
 }
 
 /* ==================== GLOBAL EXPOSE ==================== */
@@ -1780,7 +1791,9 @@ window.__adminEditData=adminEditData;
 window.__adminSaveJson=adminSaveJson;
 window.__adminDeleteData=adminDeleteData;
 window.__setCalcResult=(v)=>{state.calcResult=v;renderMain()};
-window.__clearCalcHistory=()=>{state.calcHistory=[];renderMain()};
+window.__clearCalcHistory=()=>{state.calcHistory=[];saveCalcHistory();renderMain()};
+window.__closeSearch=closeSearch;
+window.__gotoTab=(t)=>{closeSearch();state.activeTab=t;renderAll()};
 window.__calcPercent=()=>{
   const a=Number(document.getElementById('pct-a').value)||0;
   const b=Number(document.getElementById('pct-b').value)||0;
@@ -1788,6 +1801,7 @@ window.__calcPercent=()=>{
   state.calcPctA=String(a);state.calcPctB=String(b);
   document.getElementById('pct-result').textContent=`${a} এর ${b}% = ${r}`;
   state.calcHistory=[{expr:`${a} এর ${b}%`,result:r},...state.calcHistory].slice(0,50);
+  saveCalcHistory();
 };
 window.__calcProfit=()=>{
   const c=Number(document.getElementById('prof-cost').value)||0;
@@ -1797,28 +1811,29 @@ window.__calcProfit=()=>{
   state.calcCost=String(c);state.calcSell=String(s);state.calcQty=String(q);
   document.getElementById('prof-result').textContent=`${profit>=0?'লাভ':'ক্ষতি'} ${money(Math.abs(profit))}`;
   state.calcHistory=[{expr:`লাভ ${c}→${s} × ${q}`,result:String(profit)},...state.calcHistory].slice(0,50);
+  saveCalcHistory();
 };
 window.__calcDiscount=()=>{
   const a=Number(document.getElementById('disc-amt').value)||0;
   const p=Number(document.getElementById('disc-pct').value)||0;
-  const disc=a*p/100;
-  const final=a-disc;
+  const disc=a*p/100;const final=a-disc;
   state.calcDiscAmt=String(a);state.calcDiscPct=String(p);
   document.getElementById('disc-result').textContent=`ছাড় ${money(disc)} · মূল্য ${money(final)}`;
   state.calcHistory=[{expr:`${a} এর ${p}% ছাড়`,result:String(final)},...state.calcHistory].slice(0,50);
+  saveCalcHistory();
 };
 window.__calcLoan=()=>{
   const p=Number(document.getElementById('loan-p').value)||0;
   const r=Number(document.getElementById('loan-r').value)||0;
   const y=Number(document.getElementById('loan-y').value)||1;
-  const monthlyRate=r/100/12;
-  const n=y*12;
+  const monthlyRate=r/100/12;const n=y*12;
   let emi=0;
   if(monthlyRate>0)emi=p*monthlyRate*Math.pow(1+monthlyRate,n)/(Math.pow(1+monthlyRate,n)-1);
   else emi=p/n;
   state.calcLoanP=String(p);state.calcLoanR=String(r);state.calcLoanY=String(y);
   document.getElementById('loan-result').textContent=money(emi);
   state.calcHistory=[{expr:`ঋণ ${p} @ ${r}% × ${y}y`,result:String(emi.toFixed(2))},...state.calcHistory].slice(0,50);
+  saveCalcHistory();
 };
 
 /* ==================== INIT ==================== */
@@ -1826,26 +1841,59 @@ document.getElementById('sidebar-overlay').onclick=closeSidebar;
 window.addEventListener('online',()=>{state.isOnline=true;renderHeader()});
 window.addEventListener('offline',()=>{state.isOnline=false;renderHeader()});
 
-onAuthStateChanged(auth,async(user)=>{
-  state.authLoading=false;
-  if(user){
-    state.user=user;
-    await initFirebaseUser(user.uid);
-    if(state.isAdmin){
-      await loadAdminUsers();
-    }
-    setTimeout(()=>document.getElementById('splash').classList.add('hidden'),400);
-    renderAll();
-  }else{
-    state.user=null;
-    state.db=emptyDB();
-    setTimeout(()=>document.getElementById('splash').classList.add('hidden'),400);
-    renderAuth();
-  }
+// Global error boundary
+window.addEventListener('error',(e)=>{
+  console.error('Global error',e.error);
+});
+window.addEventListener('unhandledrejection',(e)=>{
+  console.error('Unhandled rejection',e.reason);
 });
 
-// Splash hide fallback
-setTimeout(()=>{const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('hidden'))sp.classList.add('hidden')},3000);
+// Keyboard shortcuts
+document.addEventListener('keydown',(e)=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();if(state.user)openSearch()}
+  if(e.key==='Escape'){if(state.searchOpen)closeSearch();if(state.modal)closeModal()}
+});
+
+// Boot: hide splash immediately, then restore session
+function hideSplash(){
+  const sp=document.getElementById('splash');
+  if(sp&&!sp.classList.contains('hidden'))sp.classList.add('hidden');
+}
+setTimeout(hideSplash,1500);
+setTimeout(hideSplash,3000);
+
+// Auth state
+if(firebaseReady){
+  onAuthStateChanged(auth,async(user)=>{
+    try{
+      if(user){
+        state.user=user;
+        // Instant render from cache
+        const cached=loadCachedDB(user.uid);
+        if(cached){
+          state.db=cached;
+          try{state.userProfile=JSON.parse(localStorage.getItem(`${LS_USER}_${user.uid}_profile`)||'{}')}catch{}
+          renderAll();
+          hideSplash();
+        }
+        // Background sync
+        initFirebaseUser(user.uid).then(()=>{
+          try{localStorage.setItem(`${LS_USER}_${user.uid}_profile`,JSON.stringify(state.userProfile))}catch{}
+          renderAll();hideSplash();
+          if(state.isAdmin)loadAdminUsers().then(()=>renderMain()).catch(()=>{});
+        }).catch(e=>{console.error(e);hideSplash()});
+      }else{
+        state.user=null;state.db=emptyDB();
+        hideSplash();
+        renderAuth();
+      }
+    }catch(e){console.error('auth state',e);hideSplash();renderAuth()}
+  });
+}else{
+  hideSplash();
+  setTimeout(()=>renderAuth(),100);
+}
 </script>
 </body>
 </html>
