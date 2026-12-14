@@ -1,0 +1,37 @@
+{
+  "name": "হিসাবখাতা প্রো — স্মার্ট ব্যবসা ম্যানেজমেন্ট",
+  "short_name": "হিসাবখাতা",
+  "description": "বাংলাদেশের ব্যবসায়ীদের জন্য সম্পূর্ণ হিসাব ও স্টক ম্যানেজমেন্ট সলিউশন",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#059669",
+  "theme_color": "#059669",
+  "lang": "bn",
+  "dir": "ltr",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "নতুন বিক্রি",
+      "short_name": "বিক্রি",
+      "description": "দ্রুত বিক্রি করুন",
+      "url": "./index.html?tab=pos",
+      "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "পণ্য ও স্টক",
+      "short_name": "স্টক",
+      "url": "./index.html?tab=products",
+      "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}
